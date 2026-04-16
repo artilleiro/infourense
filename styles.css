@@ -1,0 +1,63 @@
+:root {
+  --io-bg: #f3f6f9;
+  --io-card-bg: #ffffff;
+  --io-brand: #0f5132;
+  --io-brand-soft: #d1e7dd;
+  --io-text: #1f2933;
+}
+
+body {
+  background: linear-gradient(180deg, var(--io-bg) 0%, #ffffff 45%);
+  color: var(--io-text);
+}
+
+.brand {
+  color: var(--io-brand);
+  letter-spacing: 0.03em;
+}
+
+.hero {
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(15, 81, 50, 0.08), transparent 42%);
+  pointer-events: none;
+}
+
+.py-md-6 {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.app-card {
+  background: var(--io-card-bg);
+  border: 1px solid #dee2e6;
+  border-radius: 1rem;
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.app-card:hover {
+  transform: translateY(-3px);
+  border-color: #badbcc;
+  box-shadow: 0 0.75rem 1.5rem rgba(18, 38, 63, 0.08);
+}
+
+.app-card .badge {
+  background-color: var(--io-brand-soft);
+  color: var(--io-brand);
+}
+
+.card-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.lang-btn.active {
+  background-color: #0d6efd;
+  color: #fff;
+}
