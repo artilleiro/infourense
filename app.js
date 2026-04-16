@@ -201,10 +201,10 @@ function setActiveButton(lang) {
 function renderApps(lang) {
   grid.innerHTML = apps
     .map(
-      (app) => {
+      (app, index) => {
         if (app.links?.length) {
           return `
-            <div class="col-12 col-md-6 col-lg-4">
+            <div class="col-12 col-md-6 col-lg-4 app-item" style="--card-index: ${index}">
               <article class="app-card p-4">
                 <span class="badge rounded-pill mb-3">${app.category[lang]}</span>
                 <h4 class="h5 mb-2">${app.name[lang]}</h4>
@@ -226,7 +226,7 @@ function renderApps(lang) {
         }
 
         return `
-          <div class="col-12 col-md-6 col-lg-4">
+          <div class="col-12 col-md-6 col-lg-4 app-item" style="--card-index: ${index}">
             <a class="card-link" href="${app.url}" target="_blank" rel="noopener noreferrer">
               <article class="app-card p-4">
                 <span class="badge rounded-pill mb-3">${app.category[lang]}</span>
