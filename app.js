@@ -8,6 +8,7 @@ const uiTexts = {
     intro:
       'infourense reúne aplicacións e ferramentas relacionadas coa cidade de Ourense para que sexa máis doado atopalas e usalas.',
     appsTitle: 'Aplicacións',
+    otherAppsTitle: 'Outras apps de interese',
     footerText: 'Proxecto aberto para centralizar apps da cidade.',
     appsCount: (n) => `${n} app${n === 1 ? '' : 's'}`,
   },
@@ -18,6 +19,7 @@ const uiTexts = {
     intro:
       'infourense reúne aplicaciones y herramientas relacionadas con la ciudad de Ourense para que sea más fácil encontrarlas y usarlas.',
     appsTitle: 'Aplicaciones',
+    otherAppsTitle: 'Otras apps de interés',
     footerText: 'Proyecto abierto para centralizar apps de la ciudad.',
     appsCount: (n) => `${n} app${n === 1 ? '' : 's'}`,
   },
@@ -28,6 +30,7 @@ const uiTexts = {
     intro:
       'infourense brings together apps and tools related to the city of Ourense so they are easier to find and use.',
     appsTitle: 'Applications',
+    otherAppsTitle: 'Other apps of interest',
     footerText: 'Open project to gather city apps in one place.',
     appsCount: (n) => `${n} app${n === 1 ? '' : 's'}`,
   },
@@ -179,8 +182,49 @@ const apps = [
   },
 ];
 
+const otherApps = [
+  {
+    url: 'https://rollerourense.onrender.com/',
+    category: {
+      gl: 'Lecer',
+      es: 'Ocio',
+      en: 'Leisure',
+    },
+    name: {
+      gl: 'Roller Ourense',
+      es: 'Roller Ourense',
+      en: 'Roller Ourense',
+    },
+    description: {
+      gl: 'Patinaxe e actividade deportiva na cidade.',
+      es: 'Patinaje y actividad deportiva en la ciudad.',
+      en: 'Skating and sports activity in the city.',
+    },
+  },
+  {
+    url: 'https://es.wikipedia.org/wiki/Orense',
+    category: {
+      gl: 'Información',
+      es: 'Información',
+      en: 'Information',
+    },
+    name: {
+      gl: 'Wikipedia: Ourense',
+      es: 'Wikipedia: Orense',
+      en: 'Wikipedia: Ourense',
+    },
+    description: {
+      gl: 'Historia, xeografía e datos xerais da cidade.',
+      es: 'Historia, geografía y datos generales de la ciudad.',
+      en: 'History, geography, and general information about the city.',
+    },
+  },
+];
+
 const grid = document.getElementById('appsGrid');
 const appCount = document.getElementById('appCount');
+const otherGrid = document.getElementById('otherAppsGrid');
+const otherAppCount = document.getElementById('otherAppCount');
 const langButtons = document.querySelectorAll('.lang-btn');
 const i18nNodes = document.querySelectorAll('[data-i18n]');
 
@@ -198,8 +242,8 @@ function setActiveButton(lang) {
   });
 }
 
-function renderApps(lang) {
-  grid.innerHTML = apps
+function renderCards(targetGrid, list, lang) {
+  targetGrid.innerHTML = list
     .map(
       (app, index) => {
         if (app.links?.length) {
@@ -239,8 +283,13 @@ function renderApps(lang) {
       },
     )
     .join('');
+}
 
+function renderApps(lang) {
+  renderCards(grid, apps, lang);
+  renderCards(otherGrid, otherApps, lang);
   appCount.textContent = uiTexts[lang].appsCount(apps.length);
+  otherAppCount.textContent = uiTexts[lang].appsCount(otherApps.length);
 }
 
 function renderTexts(lang) {
