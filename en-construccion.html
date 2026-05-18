@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="gl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Sección en construción" />
+    <link rel="icon" type="image/png" href="infourense-icon.png" />
+    <title>En construción | infourense</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <style>
+      :root {
+        --io-bg: #edf4f6;
+        --io-brand: #0f6256;
+        --io-brand-deep: #0a3f39;
+        --io-text: #1f2937;
+      }
+
+      body {
+        font-family: "Manrope", "Segoe UI", sans-serif;
+        color: var(--io-text);
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 10% 10%, rgba(15, 98, 86, 0.2), transparent 30%),
+          radial-gradient(circle at 90% 10%, rgba(15, 98, 86, 0.14), transparent 34%),
+          linear-gradient(180deg, var(--io-bg) 0%, #ffffff 55%);
+      }
+
+      .panel {
+        max-width: 640px;
+        border-radius: 1.25rem;
+        border: 1px solid #d7e3e7;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 14px 34px rgba(10, 63, 57, 0.1);
+      }
+
+      .brand {
+        font-family: "Sora", "Manrope", sans-serif;
+        color: var(--io-brand-deep);
+      }
+
+      .site-header {
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(151, 180, 175, 0.35);
+      }
+
+      .lang-btn {
+        border-color: #b9cdcf;
+        color: #2f4750;
+        font-weight: 700;
+      }
+
+      .lang-btn:hover {
+        border-color: var(--io-brand);
+        color: var(--io-brand);
+      }
+
+      .lang-btn.active {
+        background-color: var(--io-brand);
+        border-color: var(--io-brand);
+        color: #fff;
+      }
+
+      .btn-brand {
+        background: var(--io-brand);
+        color: #fff;
+      }
+
+      .btn-brand:hover {
+        background: #0c5349;
+        color: #fff;
+      }
+
+      .construct-main {
+        min-height: calc(100vh - 84px);
+        display: grid;
+        place-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="sticky-top site-header">
+      <nav class="container py-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <h1 class="h4 mb-0 brand">infourense</h1>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <span class="small text-muted" data-i18n="language">Idioma</span>
+          <div class="btn-group" role="group" aria-label="Language selector">
+            <button class="btn btn-sm btn-outline-primary lang-btn active" data-lang="gl" type="button">GL</button>
+            <button class="btn btn-sm btn-outline-primary lang-btn" data-lang="es" type="button">ES</button>
+            <button class="btn btn-sm btn-outline-primary lang-btn" data-lang="en" type="button">EN</button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container py-5 construct-main">
+      <section class="panel p-4 p-md-5 mx-auto text-center">
+        <p class="text-uppercase small fw-semibold text-success mb-2">infourense</p>
+        <h1 class="h2 brand mb-3" data-i18n="title">En construción</h1>
+        <p class="mb-4" data-i18n="message">Esta sección estará dispoñible moi pronto. Grazas pola túa paciencia.</p>
+        <a class="btn btn-brand" href="index.html" data-i18n="back">Volver ao inicio</a>
+      </section>
+    </main>
+    <script>
+      const STORAGE_KEY = "infourense_lang";
+      const texts = {
+        gl: {
+          language: "Idioma",
+          title: "En construción",
+          message: "Esta sección estará dispoñible moi pronto. Grazas pola túa paciencia.",
+          back: "Volver ao inicio",
+        },
+        es: {
+          language: "Idioma",
+          title: "En construcción",
+          message: "Esta sección estará disponible muy pronto. Gracias por tu paciencia.",
+          back: "Volver al inicio",
+        },
+        en: {
+          language: "Language",
+          title: "Under construction",
+          message: "This section will be available very soon. Thanks for your patience.",
+          back: "Back to home",
+        },
+      };
+
+      const buttons = document.querySelectorAll(".lang-btn");
+      const nodes = document.querySelectorAll("[data-i18n]");
+
+      function getLang() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved && texts[saved]) return saved;
+        return "gl";
+      }
+
+      function applyLang(lang) {
+        document.documentElement.lang = lang;
+        localStorage.setItem(STORAGE_KEY, lang);
+
+        buttons.forEach((btn) => {
+          const active = btn.dataset.lang === lang;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
+
+        nodes.forEach((node) => {
+          const key = node.dataset.i18n;
+          node.textContent = texts[lang][key];
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+      });
+
+      applyLang(getLang());
+    </script>
+  </body>
+</html>
