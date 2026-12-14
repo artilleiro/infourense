@@ -185,7 +185,7 @@ const apps = [
 
 const otherApps = [
   {
-    url: 'https://rollerourense.onrender.com/',
+    url: 'https://www.instagram.com/rollerourense/?hl=es',
     category: {
       gl: 'Lecer',
       es: 'Ocio',
